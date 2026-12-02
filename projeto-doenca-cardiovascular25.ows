@@ -1,0 +1,358 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="Doença cardiovascular – modelo básico (Orange)" description="Workflow simples: tratamento, gráficos, treino/validação/teste, métricas e modelo salvo.">
+	<nodes>
+		<node id="0" name="CSV File Import" qualified_name="Orange.widgets.data.owcsvimport.OWCSVFileImport" project_name="Orange3" version="" title="1. Carregar CSV" position="(-2370.0, 70.0)" />
+		<node id="1" name="Data Table" qualified_name="Orange.widgets.data.owtable.OWTable" project_name="Orange3" version="" title="1. Dados brutos" position="(-2210.0, -50.0)" />
+		<node id="2" name="Column Statistics" qualified_name="Orange.widgets.data.owfeaturestatistics.OWFeatureStatistics" project_name="Orange3" version="" title="2. Estatísticas ANTES" position="(-2210.0, 190.0)" />
+		<node id="3" name="Select Columns" qualified_name="Orange.widgets.data.owselectcolumns.OWSelectAttributes" project_name="Orange3" version="" title="2. Remover id e definir alvo" position="(-2187.25, 59.0)" />
+		<node id="4" name="Distributions" qualified_name="Orange.widgets.visualize.owdistributions.OWDistributions" project_name="Orange3" version="" title="3. Idade x doença" position="(-1906.0, -91.5)" />
+		<node id="5" name="Box Plot" qualified_name="Orange.widgets.visualize.owboxplot.OWBoxPlot" project_name="Orange3" version="" title="3. Pressão sistólica x doença" position="(-1797.25, -136.5)" />
+		<node id="6" name="Distributions" qualified_name="Orange.widgets.visualize.owdistributions.OWDistributions" project_name="Orange3" version="" title="3. Colesterol x doença" position="(-1649.75, -132.75)" />
+		<node id="7" name="Data Sampler" qualified_name="Orange.widgets.data.owdatasampler.OWDataSampler" project_name="Orange3" version="" title="4. Treino 70%" position="(-1616.25, 84.0)" />
+		<node id="8" name="Data Sampler" qualified_name="Orange.widgets.data.owdatasampler.OWDataSampler" project_name="Orange3" version="" title="4. Validação 15% / Teste 15%" position="(-1218.75, -217.66666666666669)" />
+		<node id="9" name="Save Data" qualified_name="Orange.widgets.data.owsave.OWSave" project_name="Orange3" version="" title="4. Salvar treino.tab" position="(-1184.75, -66.91666666666669)" />
+		<node id="10" name="Save Data" qualified_name="Orange.widgets.data.owsave.OWSave" project_name="Orange3" version="" title="4. Salvar validacao.tab" position="(-1073.25, -303.41666666666674)" />
+		<node id="11" name="Tree" qualified_name="Orange.widgets.model.owtree.OWTreeLearner" project_name="Orange3" version="" title="5. Árvore de Decisão" position="(-1213.0, 268.0)" />
+		<node id="12" name="Random Forest" qualified_name="Orange.widgets.model.owrandomforest.OWRandomForest" project_name="Orange3" version="" title="5. Random Forest" position="(-1201.25, 55.583333333333314)" />
+		<node id="13" name="Logistic Regression" qualified_name="Orange.widgets.model.owlogisticregression.OWLogisticRegression" project_name="Orange3" version="" title="5. Regressão Logística" position="(-1210.5, 160.0)" />
+		<node id="14" name="Naive Bayes" qualified_name="Orange.widgets.model.ownaivebayes.OWNaiveBayes" project_name="Orange3" version="" title="5. Naive Bayes" position="(-1221.25, 376.0)" />
+		<node id="15" name="Test and Score" qualified_name="Orange.widgets.evaluate.owtestandscore.OWTestAndScore" project_name="Orange3" version="" title="6. Validação: comparar modelos" position="(-892.75, 251.83333333333326)" />
+		<node id="16" name="Confusion Matrix" qualified_name="Orange.widgets.evaluate.owconfusionmatrix.OWConfusionMatrix" project_name="Orange3" version="" title="6. Matriz de confusão (validação)" position="(-756.0, 190.33333333333326)" />
+		<node id="17" name="ROC Analysis" qualified_name="Orange.widgets.evaluate.owrocanalysis.OWROCAnalysis" project_name="Orange3" version="" title="6. Curva ROC (validação)" position="(-752.0, 342.33333333333337)" />
+		<node id="18" name="Test and Score" qualified_name="Orange.widgets.evaluate.owtestandscore.OWTestAndScore" project_name="Orange3" version="" title="7. Teste final do melhor modelo" position="(-913.0, -45.916666666666686)" />
+		<node id="19" name="Confusion Matrix" qualified_name="Orange.widgets.evaluate.owconfusionmatrix.OWConfusionMatrix" project_name="Orange3" version="" title="7. Matriz de confusão (teste)" position="(-684.0, -63.666666666666686)" />
+		<node id="20" name="ROC Analysis" qualified_name="Orange.widgets.evaluate.owrocanalysis.OWROCAnalysis" project_name="Orange3" version="" title="7. Curva ROC (teste)" position="(-688.0, 55.333333333333314)" />
+		<node id="21" name="Save Model" qualified_name="Orange.widgets.model.owsavemodel.OWSaveModel" project_name="Orange3" version="" title="7. Salvar modelo" position="(-963.0, 465.33333333333337)" />
+		<node id="22" name="Select Rows" qualified_name="Orange.widgets.data.owselectrows.OWSelectRows" project_name="Orange3" version="" title="2. Remover valores impossíveis" position="(-2026.0, 68.0)" />
+		<node id="23" name="Data Table" qualified_name="Orange.widgets.data.owtable.OWTable" project_name="Orange3" version="" title="2. Dados tratados" position="(-1844.0, 65.0)" />
+		<node id="24" name="kNN" qualified_name="Orange.widgets.model.owknn.OWKNNLearner" project_name="Orange3" version="" title="5. kNN" position="(-1223.0, 484.0)" />
+		<node id="25" name="Save Data" qualified_name="Orange.widgets.data.owsave.OWSave" project_name="Orange3" version="" title="4. Salvar teste.tab" position="(-1073.25, -193.41666666666674)" />
+		<node id="26" name="Preprocess" qualified_name="Orange.widgets.data.owpreprocess.OWPreprocess" project_name="Orange3" version="" title="5. Normalizar para o kNN" position="(-1420.0, 580.0)" />
+	</nodes>
+	<links>
+		<link id="0" source_node_id="0" sink_node_id="1" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="1" source_node_id="0" sink_node_id="2" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="2" source_node_id="7" sink_node_id="9" source_channel="Data Sample" sink_channel="Data" enabled="true" source_channel_id="data_sample" sink_channel_id="data" />
+		<link id="3" source_node_id="7" sink_node_id="8" source_channel="Remaining Data" sink_channel="Data" enabled="true" source_channel_id="remaining_data" sink_channel_id="data" />
+		<link id="4" source_node_id="8" sink_node_id="10" source_channel="Data Sample" sink_channel="Data" enabled="true" source_channel_id="data_sample" sink_channel_id="data" />
+		<link id="5" source_node_id="7" sink_node_id="11" source_channel="Data Sample" sink_channel="Data" enabled="true" source_channel_id="data_sample" sink_channel_id="data" />
+		<link id="6" source_node_id="11" sink_node_id="15" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="7" source_node_id="7" sink_node_id="12" source_channel="Data Sample" sink_channel="Data" enabled="true" source_channel_id="data_sample" sink_channel_id="data" />
+		<link id="8" source_node_id="12" sink_node_id="15" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="9" source_node_id="7" sink_node_id="13" source_channel="Data Sample" sink_channel="Data" enabled="true" source_channel_id="data_sample" sink_channel_id="data" />
+		<link id="10" source_node_id="13" sink_node_id="15" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="11" source_node_id="7" sink_node_id="14" source_channel="Data Sample" sink_channel="Data" enabled="true" source_channel_id="data_sample" sink_channel_id="data" />
+		<link id="12" source_node_id="14" sink_node_id="15" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="13" source_node_id="8" sink_node_id="15" source_channel="Data Sample" sink_channel="Test Data" enabled="true" source_channel_id="data_sample" sink_channel_id="test_data" />
+		<link id="14" source_node_id="15" sink_node_id="16" source_channel="Evaluation Results" sink_channel="Evaluation Results" enabled="true" source_channel_id="evaluations_results" sink_channel_id="evaluation_results" />
+		<link id="15" source_node_id="15" sink_node_id="17" source_channel="Evaluation Results" sink_channel="Evaluation Results" enabled="true" source_channel_id="evaluations_results" sink_channel_id="evaluation_results" />
+		<link id="16" source_node_id="7" sink_node_id="18" source_channel="Data Sample" sink_channel="Data" enabled="true" source_channel_id="data_sample" sink_channel_id="train_data" />
+		<link id="17" source_node_id="8" sink_node_id="18" source_channel="Remaining Data" sink_channel="Test Data" enabled="true" source_channel_id="remaining_data" sink_channel_id="test_data" />
+		<link id="18" source_node_id="18" sink_node_id="19" source_channel="Evaluation Results" sink_channel="Evaluation Results" enabled="true" source_channel_id="evaluations_results" sink_channel_id="evaluation_results" />
+		<link id="19" source_node_id="18" sink_node_id="20" source_channel="Evaluation Results" sink_channel="Evaluation Results" enabled="true" source_channel_id="evaluations_results" sink_channel_id="evaluation_results" />
+		<link id="20" source_node_id="3" sink_node_id="22" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="21" source_node_id="0" sink_node_id="3" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="22" source_node_id="22" sink_node_id="23" source_channel="Matching Data" sink_channel="Data" enabled="true" source_channel_id="matching_data" sink_channel_id="data" />
+		<link id="23" source_node_id="7" sink_node_id="24" source_channel="Data Sample" sink_channel="Data" enabled="true" source_channel_id="data_sample" sink_channel_id="data" />
+		<link id="24" source_node_id="24" sink_node_id="15" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="25" source_node_id="22" sink_node_id="6" source_channel="Matching Data" sink_channel="Data" enabled="true" source_channel_id="matching_data" sink_channel_id="data" />
+		<link id="26" source_node_id="22" sink_node_id="7" source_channel="Matching Data" sink_channel="Data" enabled="true" source_channel_id="matching_data" sink_channel_id="data" />
+		<link id="27" source_node_id="22" sink_node_id="5" source_channel="Matching Data" sink_channel="Data" enabled="true" source_channel_id="matching_data" sink_channel_id="data" />
+		<link id="28" source_node_id="22" sink_node_id="4" source_channel="Matching Data" sink_channel="Data" enabled="true" source_channel_id="matching_data" sink_channel_id="data" />
+		<link id="29" source_node_id="8" sink_node_id="25" source_channel="Remaining Data" sink_channel="Data" enabled="true" source_channel_id="remaining_data" sink_channel_id="data" />
+		<link id="30" source_node_id="7" sink_node_id="15" source_channel="Data Sample" sink_channel="Data" enabled="true" source_channel_id="data_sample" sink_channel_id="train_data" />
+		<link id="31" source_node_id="12" sink_node_id="18" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="32" source_node_id="12" sink_node_id="21" source_channel="Model" sink_channel="Model" enabled="true" source_channel_id="model" sink_channel_id="model" />
+		<link id="33" source_node_id="26" sink_node_id="24" source_channel="Preprocessor" sink_channel="Preprocessor" enabled="true" source_channel_id="preprocessor" sink_channel_id="preprocessor" />
+	</links>
+	<annotations />
+	<thumbnail />
+	<node_properties>
+		<properties node_id="0" format="literal">{'_session_items': [], '_session_items_v2': [({'type': 'VarPath', 'name': 'basedir', 'relpath': 'dados/doenca_cardiovascular_70mil.csv'}, {'encoding': 'utf-8', 'delimiter': ',', 'quotechar': '"', 'doublequote': False, 'skipinitialspace': False, 'quoting': 0, 'columntypes': [{'start': 0, 'stop': 13, 'value': 'Auto'}], 'rowspec': [{'start': 0, 'stop': 1, 'value': 'Header'}], 'decimal_separator': '.', 'group_separator': ''}), ({'type': 'AbsPath', 'path': '/home/claude/C:/Users/USUARIO/OneDrive/Desktop/pos/JAIRO/Projeto Rafael/Projeto Final/Projeto-Orange-Doenca-Cardiaca/doenca_cardiovascular_70mil.csv'}, {'encoding': 'utf-8', 'delimiter': ',', 'quotechar': '"', 'doublequote': True, 'skipinitialspace': True, 'quoting': 0, 'columntypes': [{'start': 0, 'stop': 13, 'value': 'Auto'}], 'rowspec': [{'start': 0, 'stop': 1, 'value': 'Header'}], 'decimal_separator': '.', 'group_separator': ''})], 'compatibility_mode': False, 'controlAreaVisible': True, 'dialog_state': {'directory': 'C:/Users/USUARIO/OneDrive/Desktop/pos/JAIRO/Projeto Rafael/Projeto Final/Projeto-Orange-Doenca-Cardiaca', 'filter': 'Text - comma separated (*.csv, *)'}, 'savedWidgetGeometry': b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x02W\x00\x00\x00\xfc\x00\x00\x03\xa8\x00\x00\x02r\x00\x00\x02X\x00\x00\x01\x1e\x00\x00\x03\xa7\x00\x00\x02q\x00\x00\x00\x00\x00\x00\x00\x00\x06\x00\x00\x00\x02X\x00\x00\x01\x1e\x00\x00\x03\xa7\x00\x00\x02q', '__version__': 3}</properties>
+		<properties node_id="1" format="literal">{'auto_commit': True, 'color_by_class': True, 'controlAreaVisible': True, 'savedWidgetGeometry': b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x01o\x00\x00\x00\xac\x00\x00\x04\x90\x00\x00\x02\xc2\x00\x00\x01p\x00\x00\x00\xce\x00\x00\x04\x8f\x00\x00\x02\xc1\x00\x00\x00\x00\x00\x00\x00\x00\x06\x00\x00\x00\x01p\x00\x00\x00\xce\x00\x00\x04\x8f\x00\x00\x02\xc1', 'select_rows': True, 'show_attribute_labels': True, 'show_distributions': False, 'stored_selection': {'rows': [], 'columns': []}, 'stored_sort': [], '__version__': 1}</properties>
+		<properties node_id="2" format="pickle">gASVFAIAAAAAAAB9lCiMC2F1dG9fY29tbWl0lIiMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjBNzYXZl
+ZFdpZGdldEdlb21ldHJ5lE6MB3NvcnRpbmeUSwCMB2NvcHlyZWeUjA5fcmVjb25zdHJ1Y3RvcpST
+lIwMUHlRdDUuUXRDb3JllIwMUXQuU29ydE9yZGVylJOUjAhidWlsdGluc5SMA2ludJSTlEsAh5RS
+lIaUjAtfX3ZlcnNpb25fX5RLAowQY29udGV4dF9zZXR0aW5nc5RdlIwVb3Jhbmdld2lkZ2V0LnNl
+dHRpbmdzlIwHQ29udGV4dJSTlCmBlH2UKIwGdmFsdWVzlH2UKIwJY29sb3JfdmFylE5K/v///4aU
+jA1zZWxlY3RlZF92YXJzlF2UaBFLAnWMCmF0dHJpYnV0ZXOUfZQojAJpZJRLAowFaWRhZGWUSwKM
+BHNleG+USwGMCWFsdHVyYV9jbZRLAowHcGVzb19rZ5RLAowRcHJlc3Nhb19zaXN0b2xpY2GUSwKM
+EnByZXNzYW9fZGlhc3RvbGljYZRLAowKY29sZXN0ZXJvbJRLAYwHZ2xpY29zZZRLAYwHZnVtYW50
+ZZRLAYwOY29uc29tZV9hbGNvb2yUSwGMEWZpc2ljYW1lbnRlX2F0aXZvlEsBjBVkb2VuY2FfY2Fy
+ZGlvdmFzY3VsYXKUSwF1jAVtZXRhc5R9lHViYXUu
+</properties>
+		<properties node_id="3" format="pickle">gASVQwUAAAAAAAB9lCiMC2F1dG9fY29tbWl0lIiMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjBNpZ25v
+cmVfbmV3X2ZlYXR1cmVzlImME3NhdmVkV2lkZ2V0R2VvbWV0cnmUQ0IB2dDLAAMAAAAAAdMAAAB6
+AAAELAAAAvQAAAHUAAAAnAAABCsAAALzAAAAAAAAAAAGAAAAAdQAAACcAAAEKwAAAvOUjBJ1c2Vf
+aW5wdXRfZmVhdHVyZXOUiYwLX192ZXJzaW9uX1+USwGMEGNvbnRleHRfc2V0dGluZ3OUXZQojBVv
+cmFuZ2V3aWRnZXQuc2V0dGluZ3OUjAdDb250ZXh0lJOUKYGUfZQojAZ2YWx1ZXOUfZQojBFkb21h
+aW5fcm9sZV9oaW50c5R9lCiMAmlklEsChpSMCWF2YWlsYWJsZZRLAIaUjAVpZGFkZZRLAoaUjAlh
+dHRyaWJ1dGWUSwCGlIwEc2V4b5RLAYaUaBlLAYaUjAlhbHR1cmFfY22USwKGlGgZSwKGlIwHcGVz
+b19rZ5RLAoaUaBlLA4aUjBFwcmVzc2FvX3Npc3RvbGljYZRLAoaUaBlLBIaUjBJwcmVzc2FvX2Rp
+YXN0b2xpY2GUSwKGlGgZSwWGlIwKY29sZXN0ZXJvbJRLAYaUaBlLBoaUjAdnbGljb3NllEsBhpRo
+GUsHhpSMB2Z1bWFudGWUSwGGlGgZSwiGlIwOY29uc29tZV9hbGNvb2yUSwGGlGgZSwmGlIwRZmlz
+aWNhbWVudGVfYXRpdm+USwGGlGgZSwqGlIwVZG9lbmNhX2NhcmRpb3Zhc2N1bGFylEsBhpSMBWNs
+YXNzlEsAhpR1Sv7///+GlGgHSwF1jAphdHRyaWJ1dGVzlH2UKIwCaWSUSwKMBWlkYWRllEsCjARz
+ZXhvlEsBjAlhbHR1cmFfY22USwKMB3Blc29fa2eUSwKMEXByZXNzYW9fc2lzdG9saWNhlEsCjBJw
+cmVzc2FvX2RpYXN0b2xpY2GUSwKMCmNvbGVzdGVyb2yUSwGMB2dsaWNvc2WUSwGMB2Z1bWFudGWU
+SwGMDmNvbnNvbWVfYWxjb29slEsBjBFmaXNpY2FtZW50ZV9hdGl2b5RLAYwVZG9lbmNhX2NhcmRp
+b3Zhc2N1bGFylEsBdYwFbWV0YXOUfZR1YmgMKYGUfZQoaA99lChoEX2UKGhBSwKGlGgZSwCGlGhC
+SwGGlGgZSwGGlGhDSwKGlGgZSwKGlGhESwKGlGgZSwOGlGhFSwKGlGgZSwSGlGhGSwKGlGgZSwWG
+lGhHSwGGlGgZSwaGlGhISwGGlGgZSweGlGhJSwGGlGgZSwiGlGhKSwGGlGgZSwmGlGhLSwGGlGgZ
+SwqGlIwDaW1jlEsChpRoGUsLhpSMDXByZXNzYW9fcHVsc2+USwKGlGgZSwyGlGhMSwGGlGg7SwCG
+lGhASwKGlIwEbWV0YZRLAIaUdUr+////hpRoB0sBdWg+fZQojAJpZJRLAowFaWRhZGWUSwKMBHNl
+eG+USwGMCWFsdHVyYV9jbZRLAowHcGVzb19rZ5RLAowRcHJlc3Nhb19zaXN0b2xpY2GUSwKMEnBy
+ZXNzYW9fZGlhc3RvbGljYZRLAowKY29sZXN0ZXJvbJRLAYwHZ2xpY29zZZRLAYwHZnVtYW50ZZRL
+AYwOY29uc29tZV9hbGNvb2yUSwGMEWZpc2ljYW1lbnRlX2F0aXZvlEsBjBVkb2VuY2FfY2FyZGlv
+dmFzY3VsYXKUSwGMA2ltY5RLAowNcHJlc3Nhb19wdWxzb5RLAnVoTX2UdWJldS4=
+</properties>
+		<properties node_id="4" format="pickle">gASVtAUAAAAAAAB9lCiMCmF1dG9fYXBwbHmUiIwSY29udHJvbEFyZWFWaXNpYmxllIiMEGN1bXVs
+YXRpdmVfZGlzdHKUiYwTZml0dGVkX2Rpc3RyaWJ1dGlvbpRLAIwJaGlkZV9iYXJzlImMDWtkZV9z
+bW9vdGhpbmeUSwqME3NhdmVkV2lkZ2V0R2VvbWV0cnmUQ0IB2dDLAAMAAAAAAP8AAABmAAAFAAAA
+AwgAAAEAAAAAiAAABP8AAAMHAAAAAAAAAAAGAAAAAQAAAACIAAAE/wAAAweUjApzaG93X3Byb2Jz
+lImMDHNvcnRfYnlfZnJlcZSJjA9zdGFja2VkX2NvbHVtbnOUiYwLX192ZXJzaW9uX1+USwKMEGNv
+bnRleHRfc2V0dGluZ3OUXZQojBVvcmFuZ2V3aWRnZXQuc2V0dGluZ3OUjAdDb250ZXh0lJOUKYGU
+fZQojAZ2YWx1ZXOUfZQojARjdmFylIwVZG9lbmNhX2NhcmRpb3Zhc2N1bGFylEtlhpSMDm51bWJl
+cl9vZl9iaW5zlEsASv7///+GlIwNc2VsZWN0ZWRfYmFyc5SPlEr+////hpSMA3ZhcpSMBWlkYWRl
+lEtmhpRoDEsCdYwKYXR0cmlidXRlc5R9lCiMBWlkYWRllEsCjARzZXhvlEsBjAlhbHR1cmFfY22U
+SwKMB3Blc29fa2eUSwKMEXByZXNzYW9fc2lzdG9saWNhlEsCjBJwcmVzc2FvX2RpYXN0b2xpY2GU
+SwKMCmNvbGVzdGVyb2yUSwGMB2dsaWNvc2WUSwGMB2Z1bWFudGWUSwGMDmNvbnNvbWVfYWxjb29s
+lEsBjBFmaXNpY2FtZW50ZV9hdGl2b5RLAYwVZG9lbmNhX2NhcmRpb3Zhc2N1bGFylEsBdYwFbWV0
+YXOUfZR1YmgRKYGUfZQoaBR9lCiMBGN2YXKUTkr+////hpSMDm51bWJlcl9vZl9iaW5zlEsASv7/
+//+GlIwNc2VsZWN0ZWRfYmFyc5SPlEr+////hpSMA3ZhcpRoI0tmhpRoDEsCdWghfZQojAVpZGFk
+ZZRLAowEc2V4b5RLAYwJYWx0dXJhX2NtlEsCjAdwZXNvX2tnlEsCjBFwcmVzc2FvX3Npc3RvbGlj
+YZRLAowScHJlc3Nhb19kaWFzdG9saWNhlEsCjApjb2xlc3Rlcm9slEsBjAJpZJRLAowHZ2xpY29z
+ZZRLAYwHZnVtYW50ZZRLAYwOY29uc29tZV9hbGNvb2yUSwGMEWZpc2ljYW1lbnRlX2F0aXZvlEsB
+jBVkb2VuY2FfY2FyZGlvdmFzY3VsYXKUSwF1aC99lHViaBEpgZR9lChoFH2UKGg0aEpLZYaUaDZL
+AEr+////hpRoOI+USv7///+GlGg7aD5LZoaUaAxLAnVoIX2UKIwFaWRhZGWUSwKMBHNleG+USwGM
+CWFsdHVyYV9jbZRLAowHcGVzb19rZ5RLAowRcHJlc3Nhb19zaXN0b2xpY2GUSwKMEnByZXNzYW9f
+ZGlhc3RvbGljYZRLAowKY29sZXN0ZXJvbJRLAYwHZ2xpY29zZZRLAYwHZnVtYW50ZZRLAYwOY29u
+c29tZV9hbGNvb2yUSwGMEWZpc2ljYW1lbnRlX2F0aXZvlEsBjANpbWOUSwKMDXByZXNzYW9fcHVs
+c2+USwKMFWRvZW5jYV9jYXJkaW92YXNjdWxhcpRLAXVoL32UjAJpZJRLAnN1YmgRKYGUfZQoaBR9
+lCiMBGN2YXKUTkr+////hpSMDm51bWJlcl9vZl9iaW5zlEsASv7///+GlIwNc2VsZWN0ZWRfYmFy
+c5SPlEr+////hpSMA3ZhcpRoZEtmhpRoDEsCdWghfZQoaGRLAmhVSwJoVksBaFdLAmhYSwJoWUsC
+aFpLAmhbSwFoXEsBaF1LAWheSwFoX0sBaGJLAWhgSwJoYUsCdWgvfZR1YmV1Lg==
+</properties>
+		<properties node_id="5" format="pickle">gASVlQUAAAAAAAB9lCiMB2NvbXBhcmWUSwKMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjBNvcmRlcl9i
+eV9pbXBvcnRhbmNllImMHG9yZGVyX2dyb3VwaW5nX2J5X2ltcG9ydGFuY2WUiYwTc2F2ZWRXaWRn
+ZXRHZW9tZXRyeZRDQgHZ0MsAAwAAAAABPQAAAKwAAATCAAACwgAAAT4AAADOAAAEwQAAAsEAAAAA
+AAAAAAYAAAABPgAAAM4AAATBAAACwZSMEHNob3dfYW5ub3RhdGlvbnOUiIwLc2hvd19sYWJlbHOU
+iIwNc2lnX3RocmVzaG9sZJRHP6mZmZmZmZqMCnNvcnRfZnJlcXOUiYwIc3RhdHRlc3SUSwCMCXN0
+cmV0Y2hlZJSIjAtfX3ZlcnNpb25fX5RLAYwQY29udGV4dF9zZXR0aW5nc5RdlCiMFW9yYW5nZXdp
+ZGdldC5zZXR0aW5nc5SMB0NvbnRleHSUk5QpgZR9lCiMBnZhbHVlc5R9lCiMCWF0dHJpYnV0ZZSM
+EXByZXNzYW9fc2lzdG9saWNhlEtmhpSMCWdyb3VwX3ZhcpSMFWRvZW5jYV9jYXJkaW92YXNjdWxh
+cpRLZYaUjAlzZWxlY3Rpb26UKUr+////hpRoDUsBdYwKYXR0cmlidXRlc5R9lCiMBWlkYWRllEsC
+jARzZXhvlEsBjAlhbHR1cmFfY22USwKMB3Blc29fa2eUSwKMEXByZXNzYW9fc2lzdG9saWNhlEsC
+jBJwcmVzc2FvX2RpYXN0b2xpY2GUSwKMCmNvbGVzdGVyb2yUSwGMB2dsaWNvc2WUSwGMB2Z1bWFu
+dGWUSwGMDmNvbnNvbWVfYWxjb29slEsBjBFmaXNpY2FtZW50ZV9hdGl2b5RLAYwVZG9lbmNhX2Nh
+cmRpb3Zhc2N1bGFylEsBdYwFbWV0YXOUfZR1YmgSKYGUfZQoaBV9lCiMCWF0dHJpYnV0ZZRoJEtm
+hpSMCWdyb3VwX3ZhcpROSv7///+GlIwJc2VsZWN0aW9ulClK/v///4aUaA1LAXVoH32UKIwFaWRh
+ZGWUSwKMBHNleG+USwGMCWFsdHVyYV9jbZRLAowHcGVzb19rZ5RLAowRcHJlc3Nhb19zaXN0b2xp
+Y2GUSwKMEnByZXNzYW9fZGlhc3RvbGljYZRLAowKY29sZXN0ZXJvbJRLAYwCaWSUSwKMB2dsaWNv
+c2WUSwGMB2Z1bWFudGWUSwGMDmNvbnNvbWVfYWxjb29slEsBjBFmaXNpY2FtZW50ZV9hdGl2b5RL
+AYwVZG9lbmNhX2NhcmRpb3Zhc2N1bGFylEsBdWgtfZR1YmgSKYGUfZQoaBV9lChoMmg9S2aGlGg0
+aEVLZYaUaDYpSv7///+GlGgNSwF1aB99lCiMBWlkYWRllEsCjARzZXhvlEsBjAlhbHR1cmFfY22U
+SwKMB3Blc29fa2eUSwKMEXByZXNzYW9fc2lzdG9saWNhlEsCjBJwcmVzc2FvX2RpYXN0b2xpY2GU
+SwKMCmNvbGVzdGVyb2yUSwGMB2dsaWNvc2WUSwGMB2Z1bWFudGWUSwGMDmNvbnNvbWVfYWxjb29s
+lEsBjBFmaXNpY2FtZW50ZV9hdGl2b5RLAYwDaW1jlEsCjA1wcmVzc2FvX3B1bHNvlEsCjBVkb2Vu
+Y2FfY2FyZGlvdmFzY3VsYXKUSwF1aC19lIwCaWSUSwJzdWJoEimBlH2UKGgVfZQojAlhdHRyaWJ1
+dGWUaF1LZoaUjAlncm91cF92YXKUTkr+////hpSMCXNlbGVjdGlvbpQpSv7///+GlGgNSwF1aB99
+lChoXUsCaE5LAmhPSwFoUEsCaFFLAmhSSwJoU0sCaFRLAWhVSwFoVksBaFdLAWhYSwFoW0sBaFlL
+AmhaSwJ1aC19lHViZXUu
+</properties>
+		<properties node_id="6" format="pickle">gASVuQUAAAAAAAB9lCiMCmF1dG9fYXBwbHmUiIwSY29udHJvbEFyZWFWaXNpYmxllIiMEGN1bXVs
+YXRpdmVfZGlzdHKUiYwTZml0dGVkX2Rpc3RyaWJ1dGlvbpRLAIwJaGlkZV9iYXJzlImMDWtkZV9z
+bW9vdGhpbmeUSwqME3NhdmVkV2lkZ2V0R2VvbWV0cnmUQ0IB2dDLAAMAAAAAAP8AAABmAAAFAAAA
+AwgAAAEAAAAAiAAABP8AAAMHAAAAAAAAAAAGAAAAAQAAAACIAAAE/wAAAweUjApzaG93X3Byb2Jz
+lImMDHNvcnRfYnlfZnJlcZSJjA9zdGFja2VkX2NvbHVtbnOUiYwLX192ZXJzaW9uX1+USwKMEGNv
+bnRleHRfc2V0dGluZ3OUXZQojBVvcmFuZ2V3aWRnZXQuc2V0dGluZ3OUjAdDb250ZXh0lJOUKYGU
+fZQojAZ2YWx1ZXOUfZQojARjdmFylIwVZG9lbmNhX2NhcmRpb3Zhc2N1bGFylEtlhpSMDm51bWJl
+cl9vZl9iaW5zlEsASv7///+GlIwNc2VsZWN0ZWRfYmFyc5SPlEr+////hpSMA3ZhcpSMCmNvbGVz
+dGVyb2yUS2WGlGgMSwJ1jAphdHRyaWJ1dGVzlH2UKIwFaWRhZGWUSwKMBHNleG+USwGMCWFsdHVy
+YV9jbZRLAowHcGVzb19rZ5RLAowRcHJlc3Nhb19zaXN0b2xpY2GUSwKMEnByZXNzYW9fZGlhc3Rv
+bGljYZRLAowKY29sZXN0ZXJvbJRLAYwHZ2xpY29zZZRLAYwHZnVtYW50ZZRLAYwOY29uc29tZV9h
+bGNvb2yUSwGMEWZpc2ljYW1lbnRlX2F0aXZvlEsBjBVkb2VuY2FfY2FyZGlvdmFzY3VsYXKUSwF1
+jAVtZXRhc5R9lHViaBEpgZR9lChoFH2UKIwEY3ZhcpROSv7///+GlIwObnVtYmVyX29mX2JpbnOU
+SwBK/v///4aUjA1zZWxlY3RlZF9iYXJzlI+USv7///+GlIwDdmFylGgjS2aGlGgMSwJ1aCF9lCiM
+BWlkYWRllEsCjARzZXhvlEsBjAlhbHR1cmFfY22USwKMB3Blc29fa2eUSwKMEXByZXNzYW9fc2lz
+dG9saWNhlEsCjBJwcmVzc2FvX2RpYXN0b2xpY2GUSwKMCmNvbGVzdGVyb2yUSwGMAmlklEsCjAdn
+bGljb3NllEsBjAdmdW1hbnRllEsBjA5jb25zb21lX2FsY29vbJRLAYwRZmlzaWNhbWVudGVfYXRp
+dm+USwGMFWRvZW5jYV9jYXJkaW92YXNjdWxhcpRLAXVoL32UdWJoESmBlH2UKGgUfZQoaDRoSktl
+hpRoNksASv7///+GlGg4j5RK/v///4aUaDtoREtlhpRoDEsCdWghfZQojAVpZGFkZZRLAowEc2V4
+b5RLAYwJYWx0dXJhX2NtlEsCjAdwZXNvX2tnlEsCjBFwcmVzc2FvX3Npc3RvbGljYZRLAowScHJl
+c3Nhb19kaWFzdG9saWNhlEsCjApjb2xlc3Rlcm9slEsBjAdnbGljb3NllEsBjAdmdW1hbnRllEsB
+jA5jb25zb21lX2FsY29vbJRLAYwRZmlzaWNhbWVudGVfYXRpdm+USwGMA2ltY5RLAowNcHJlc3Nh
+b19wdWxzb5RLAowVZG9lbmNhX2NhcmRpb3Zhc2N1bGFylEsBdWgvfZSMAmlklEsCc3ViaBEpgZR9
+lChoFH2UKIwEY3ZhcpROSv7///+GlIwObnVtYmVyX29mX2JpbnOUSwBK/v///4aUjA1zZWxlY3Rl
+ZF9iYXJzlI+USv7///+GlIwDdmFylGhkS2aGlGgMSwJ1aCF9lChoZEsCaFVLAmhWSwFoV0sCaFhL
+AmhZSwJoWksCaFtLAWhcSwFoXUsBaF5LAWhfSwFoYksBaGBLAmhhSwJ1aC99lHViZXUu
+</properties>
+		<properties node_id="7" format="literal">{'compatibility_mode': False, 'controlAreaVisible': True, 'number_of_folds': 10, 'replacement': False, 'sampleSizeNumber': 2, 'sampleSizePercentage': 70, 'sampleSizeSqlPercentage': 0.1, 'sampleSizeSqlTime': 1, 'sampling_type': 0, 'savedWidgetGeometry': b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x02f\x00\x00\x00\xac\x00\x00\x03\x9a\x00\x00\x02\xc2\x00\x00\x02g\x00\x00\x00\xce\x00\x00\x03\x99\x00\x00\x02\xc1\x00\x00\x00\x00\x00\x00\x00\x00\x06\x00\x00\x00\x02g\x00\x00\x00\xce\x00\x00\x03\x99\x00\x00\x02\xc1', 'selectedFold': 1, 'sql_dl': False, 'stratify': True, 'use_seed': True, '__version__': 2}</properties>
+		<properties node_id="8" format="literal">{'compatibility_mode': False, 'controlAreaVisible': True, 'number_of_folds': 10, 'replacement': False, 'sampleSizeNumber': 2, 'sampleSizePercentage': 50, 'sampleSizeSqlPercentage': 0.1, 'sampleSizeSqlTime': 1, 'sampling_type': 0, 'savedWidgetGeometry': b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x02f\x00\x00\x00\xac\x00\x00\x03\x9a\x00\x00\x02\xc2\x00\x00\x02g\x00\x00\x00\xce\x00\x00\x03\x99\x00\x00\x02\xc1\x00\x00\x00\x00\x00\x00\x00\x00\x06\x00\x00\x00\x02g\x00\x00\x00\xce\x00\x00\x03\x99\x00\x00\x02\xc1', 'selectedFold': 1, 'sql_dl': False, 'stratify': True, 'use_seed': True, '__version__': 2}</properties>
+		<properties node_id="9" format="literal">{'add_type_annotations': True, 'auto_save': True, 'controlAreaVisible': True, 'filter': 'Tab-separated values (*.tab)', 'savedWidgetGeometry': b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x02f\x00\x00\x01j\x00\x00\x03\x99\x00\x00\x02-\x00\x00\x02g\x00\x00\x01\x8c\x00\x00\x03\x98\x00\x00\x02,\x00\x00\x00\x00\x00\x00\x00\x00\x06\x00\x00\x00\x02g\x00\x00\x01\x8c\x00\x00\x03\x98\x00\x00\x02,', 'stored_name': 'treino.tab', 'stored_path': 'dados', '__version__': 3}</properties>
+		<properties node_id="10" format="literal">{'add_type_annotations': True, 'auto_save': True, 'controlAreaVisible': True, 'filter': 'Tab-separated values (*.tab)', 'savedWidgetGeometry': b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x02f\x00\x00\x01j\x00\x00\x03\x99\x00\x00\x02-\x00\x00\x02g\x00\x00\x01\x8c\x00\x00\x03\x98\x00\x00\x02,\x00\x00\x00\x00\x00\x00\x00\x00\x06\x00\x00\x00\x02g\x00\x00\x01\x8c\x00\x00\x03\x98\x00\x00\x02,', 'stored_name': 'validacao.tab', 'stored_path': 'dados', '__version__': 3}</properties>
+		<properties node_id="11" format="literal">{'auto_apply': True, 'binary_trees': True, 'controlAreaVisible': True, 'learner_name': '', 'limit_depth': True, 'limit_majority': True, 'limit_min_internal': True, 'limit_min_leaf': True, 'max_depth': 6, 'min_internal': 10, 'min_leaf': 30, 'savedWidgetGeometry': b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x028\x00\x00\x00\xed\x00\x00\x03\xc8\x00\x00\x02\x82\x00\x00\x029\x00\x00\x01\x0f\x00\x00\x03\xc7\x00\x00\x02\x81\x00\x00\x00\x00\x00\x00\x00\x00\x06\x00\x00\x00\x029\x00\x00\x01\x0f\x00\x00\x03\xc7\x00\x00\x02\x81', 'sufficient_majority': 95, '__version__': 1}</properties>
+		<properties node_id="12" format="literal">{'auto_apply': True, 'class_weight': False, 'controlAreaVisible': True, 'index_output': 0, 'learner_name': '', 'max_depth': 10, 'max_features': 5, 'min_samples_split': 5, 'n_estimators': 100, 'savedWidgetGeometry': None, 'use_max_depth': True, 'use_max_features': False, 'use_min_samples_split': True, 'use_random_state': True, '__version__': 1}</properties>
+		<properties node_id="13" format="literal">{'C_index': 61, 'auto_apply': True, 'class_weight': False, 'controlAreaVisible': True, 'learner_name': '', 'penalty_type': 1, 'savedWidgetGeometry': None, '__version__': 2}</properties>
+		<properties node_id="14" format="literal">{'auto_apply': True, 'controlAreaVisible': True, 'learner_name': '', 'savedWidgetGeometry': None, '__version__': 1}</properties>
+		<properties node_id="15" format="pickle">gASVBwYAAAAAAAB9lCiMFGNvbXBhcmlzb25fY3JpdGVyaW9ulEsAjBJjb250cm9sQXJlYVZpc2li
+bGWUiIwNY3Zfc3RyYXRpZmllZJSIjAduX2ZvbGRzlEsCjAluX3JlcGVhdHOUSwOMCnJlc2FtcGxp
+bmeUSwWMBHJvcGWURz+5mZmZmZmajAtzYW1wbGVfc2l6ZZRLCYwTc2F2ZWRXaWRnZXRHZW9tZXRy
+eZRDQgHZ0MsAAwAAAAABeQAAAAAAAATsAAADkAAAAXoAAAAiAAAE6wAAA48AAAAAAAAAAAYAAAAB
+egAAACIAAATrAAADj5SMEnNodWZmbGVfc3RyYXRpZmllZJSIjAh1c2Vfcm9wZZSJjAtzY29yZV90
+YWJsZZR9lIwQc2hvd19zY29yZV9oaW50c5R9lCiMBk1vZGVsX5SIjAZUcmFpbl+UiYwFVGVzdF+U
+iYwCQ0GUiIwXUHJlY2lzaW9uUmVjYWxsRlN1cHBvcnSUiIwLVGFyZ2V0U2NvcmWUiIwJUHJlY2lz
+aW9ulIiMBlJlY2FsbJSIjAJGMZSIjANBVUOUiIwHTG9nTG9zc5SJjAtTcGVjaWZpY2l0eZSJjBdN
+YXR0aGV3c0NvcnJDb2VmZmljaWVudJSIjANNU0WUiIwEUk1TRZSIjANNQUWUiIwETUFQRZSIjAVT
+TUFQRZSIjAJSMpSIjAZDVlJNU0WUiYwPQ2x1c3RlcmluZ1Njb3JllIiMClNpbGhvdWV0dGWUiIwX
+QWRqdXN0ZWRNdXR1YWxJbmZvU2NvcmWUiHVzjAtfX3ZlcnNpb25fX5RLBIwQY29udGV4dF9zZXR0
+aW5nc5RdlCiMFW9yYW5nZXdpZGdldC5zZXR0aW5nc5SMB0NvbnRleHSUk5QpgZR9lCiMBnZhbHVl
+c5R9lCiMD2NsYXNzX3NlbGVjdGlvbpSMIShOb25lLCBzaG93IGF2ZXJhZ2Ugb3ZlciBjbGFzc2Vz
+KZRK/////4aUjAxmb2xkX2ZlYXR1cmWUTkr+////hpSMFWZvbGRfZmVhdHVyZV9zZWxlY3RlZJSJ
+Sv7///+GlGgNfZRoKEsEdYwKYXR0cmlidXRlc5QojAVpZGFkZZRLAoaUjARzZXhvlEsBhpSMCWFs
+dHVyYV9jbZRLAoaUjAdwZXNvX2tnlEsChpSMEXByZXNzYW9fc2lzdG9saWNhlEsChpSMEnByZXNz
+YW9fZGlhc3RvbGljYZRLAoaUjApjb2xlc3Rlcm9slEsBhpSMB2dsaWNvc2WUSwGGlIwHZnVtYW50
+ZZRLAYaUjA5jb25zb21lX2FsY29vbJRLAYaUjBFmaXNpY2FtZW50ZV9hdGl2b5RLAYaUdJSMBW1l
+dGFzlCmMCmNsYXNzX3ZhcnOUjBVkb2VuY2FfY2FyZGlvdmFzY3VsYXKUSwGGlIWUdWJoLSmBlH2U
+KGgwfZQoaDJoM0r/////hpRoNU5K/v///4aUaDeJSv7///+GlGgNfZRoKEsEdWg6KGg7SwKGlGg9
+SwGGlGg/SwKGlGhBSwKGlGhDSwKGlGhFSwKGlGhHSwGGlGhJSwGGlGhLSwGGlGhNSwGGlGhPSwGG
+lIwCaWSUSwKGlHSUaFIpaFNoVEsBhpSFlHViaC0pgZR9lChoMH2UKGgyaDNK/////4aUaDVOSv7/
+//+GlGg3iUr+////hpRoDX2UaChLBHVoOiiMBWlkYWRllEsChpSMBHNleG+USwGGlIwJYWx0dXJh
+X2NtlEsChpSMB3Blc29fa2eUSwKGlIwRcHJlc3Nhb19zaXN0b2xpY2GUSwKGlIwScHJlc3Nhb19k
+aWFzdG9saWNhlEsChpSMCmNvbGVzdGVyb2yUSwGGlIwHZ2xpY29zZZRLAYaUjAdmdW1hbnRllEsB
+hpSMDmNvbnNvbWVfYWxjb29slEsBhpSMEWZpc2ljYW1lbnRlX2F0aXZvlEsBhpSMA2ltY5RLAoaU
+jA1wcmVzc2FvX3B1bHNvlEsChpR0lGhSjAJpZJRLAoaUhZRoU4wVZG9lbmNhX2NhcmRpb3Zhc2N1
+bGFylEsBhpSFlHViZXUu
+</properties>
+		<properties node_id="16" format="pickle">gASVaQEAAAAAAAB9lCiMEmFwcGVuZF9wcmVkaWN0aW9uc5SIjBRhcHBlbmRfcHJvYmFiaWxpdGll
+c5SJjAphdXRvY29tbWl0lIiMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjBNzYXZlZFdpZGdldEdlb21l
+dHJ5lENCAdnQywADAAAAAAGIAAAA/AAABHcAAAJyAAABiQAAAR4AAAR2AAACcQAAAAAAAAAABgAA
+AAGJAAABHgAABHYAAAJxlIwQc2VsZWN0ZWRfbGVhcm5lcpRdlEsBYYwRc2VsZWN0ZWRfcXVhbnRp
+dHmUSwCMC19fdmVyc2lvbl9flEsBjBBjb250ZXh0X3NldHRpbmdzlF2UjBVvcmFuZ2V3aWRnZXQu
+c2V0dGluZ3OUjAdDb250ZXh0lJOUKYGUfZQojAZ2YWx1ZXOUfZQojAlzZWxlY3Rpb26Uj5RoCksB
+dYwHY2xhc3Nlc5SMA25hb5SMA3NpbZSGlHViYXUu
+</properties>
+		<properties node_id="17" format="pickle">gASVxQYAAAAAAAB9lCiMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjBRkaXNwbGF5X2NvbnZleF9jdXJ2
+ZZSJjBNkaXNwbGF5X2NvbnZleF9odWxslImMFWRpc3BsYXlfZGVmX3RocmVzaG9sZJSIjBFkaXNw
+bGF5X3BlcmZfbGluZZSIjAdmbl9jb3N0lE30AYwHZnBfY29zdJRN9AGMDXJvY19hdmVyYWdpbmeU
+SwCME3NhdmVkV2lkZ2V0R2VvbWV0cnmUQ0IB2dDLAAMAAAAAAUEAAACSAAAEvwAAAt0AAAFCAAAA
+tAAABL4AAALcAAAAAAAAAAAGAAAAAUIAAAC0AAAEvgAAAtyUjAx0YXJnZXRfcHJpb3KUjBZudW1w
+eS5fY29yZS5tdWx0aWFycmF5lIwGc2NhbGFylJOUjAVudW1weZSMBWR0eXBllJOUjAJmOJSJiIeU
+UpQoSwOMATyUTk5OSv////9K/////0sAdJRiQwgAAAAAAIBIQJSGlFKUjAtfX3ZlcnNpb25fX5RL
+AYwQY29udGV4dF9zZXR0aW5nc5RdlCiMFW9yYW5nZXdpZGdldC5zZXR0aW5nc5SMB0NvbnRleHSU
+k5QpgZR9lCiMBnZhbHVlc5R9lCiMFHNlbGVjdGVkX2NsYXNzaWZpZXJzlF2UKEsASwFLAksDSwRl
+jAx0YXJnZXRfaW5kZXiUSwFoGksBdYwHY2xhc3Nlc5SMA25hb5SMA3NpbZSGlIwQY2xhc3NpZmll
+cl9uYW1lc5RdlCiMFjUuIMOBcnZvcmUgZGUgRGVjaXPDo2+UjBA1LiBSYW5kb20gRm9yZXN0lIwY
+NS4gUmVncmVzc8OjbyBMb2fDrXN0aWNhlIwONS4gTmFpdmUgQmF5ZXOUjAY1LiBrTk6UZXViaB8p
+gZR9lChoIn2UKIwUc2VsZWN0ZWRfY2xhc3NpZmllcnOUXZQoSwBLA2WMDHRhcmdldF9pbmRleJRL
+AGgaSwF1aCeMA25hb5SMA3NpbZSGlGgrXZQojBY1LiDDgXJ2b3JlIGRlIERlY2lzw6NvlIwQNS4g
+UmFuZG9tIEZvcmVzdJSMGDUuIFJlZ3Jlc3PDo28gTG9nw61zdGljYZSMDjUuIE5haXZlIEJheWVz
+lIwDa05OlGV1YmgfKYGUfZQoaCJ9lChoNV2UKEsASwFLAksDSwRLBWVoN0sAaBpLAXVoJ2g6aCtd
+lChoPGg9aD5oP4wDU1ZNlGhAZXViaB8pgZR9lChoIn2UKGg1XZQoSwBLAUsCSwNLBEsFSwZlaDdL
+AGgaSwF1aCdoOmgrXZQoaDxoPWg+aD+MDk5ldXJhbCBOZXR3b3JrlGhGaEBldWJoHymBlH2UKGgi
+fZQoaDVdlChLAEsBSwJLA0sESwVLBksHZWg3SwBoGksBdWgnaDpoK12UKGg8aD2MFDUuIEdyYWRp
+ZW50IEJvb3N0aW5nlGg+aD9oTGhGaEBldWJoHymBlH2UKGgifZQoaDVdlChLAEsBSwJLA0sESwVL
+BksHSwhlaDdLAGgaSwF1aCdoOmgrXZQoaDxoPWhSaD5oP2hMaEaMDVNjb3JpbmcgU2hlZXSUaEBl
+dWJoHymBlH2UKGgifZQoaDVdlChLAEsBSwJLA0sESwVLBksHSwhLCWVoN0sAaBpLAXVoJ2g6aCtd
+lChoPGg9aFJoPmg/aExoRowIQ29uc3RhbnSUaFhoQGV1YmgfKYGUfZQoaCJ9lChoNV2UKEsASwFL
+AksDSwRLBUsGSwdLCGVoN0sAaBpLAXVoJ2g6aCtdlChoPGg9aFJoPmg/aExoRmheaFhldWJoHymB
+lH2UKGgifZQoaDVdlChLAEsBSwJLA0sESwVLBksHZWg3SwBoGksBdWgnaDpoK12UKGg8aD1oUmg+
+aD9oTGhGaF5ldWJoHymBlH2UKGgifZQoaDVdlChLAEsBSwJLA0sESwVLBmVoN0sAaBpLAXVoJ2g6
+aCtdlChoPGg9aFJoPmg/aExoRmV1YmgfKYGUfZQoaCJ9lChoNV2UKEsASwFLAksDSwRLBWVoN0sA
+aBpLAXVoJ2g6aCtdlChoPGg9aFJoPmg/aExldWJoHymBlH2UKGgifZQoaDVdlChLAEsBSwJLA0sE
+ZWg3SwBoGksBdWgnjANuYW+UjANzaW2UhpRoK12UKIwWNS4gw4Fydm9yZSBkZSBEZWNpc8Ojb5SM
+EDUuIFJhbmRvbSBGb3Jlc3SUjBQ1LiBHcmFkaWVudCBCb29zdGluZ5SMGDUuIFJlZ3Jlc3PDo28g
+TG9nw61zdGljYZSMDjUuIE5haXZlIEJheWVzlGV1YmV1Lg==
+</properties>
+		<properties node_id="18" format="pickle">gASVBwYAAAAAAAB9lCiMFGNvbXBhcmlzb25fY3JpdGVyaW9ulEsAjBJjb250cm9sQXJlYVZpc2li
+bGWUiIwNY3Zfc3RyYXRpZmllZJSIjAduX2ZvbGRzlEsCjAluX3JlcGVhdHOUSwOMCnJlc2FtcGxp
+bmeUSwWMBHJvcGWURz+5mZmZmZmajAtzYW1wbGVfc2l6ZZRLCYwTc2F2ZWRXaWRnZXRHZW9tZXRy
+eZRDQgHZ0MsAAwAAAAABeQAAAKwAAASIAAACwgAAAXoAAADOAAAEhwAAAsEAAAAAAAAAAAYAAAAB
+egAAAM4AAASHAAACwZSMEnNodWZmbGVfc3RyYXRpZmllZJSIjAh1c2Vfcm9wZZSJjAtzY29yZV90
+YWJsZZR9lIwQc2hvd19zY29yZV9oaW50c5R9lCiMBk1vZGVsX5SIjAZUcmFpbl+UiYwFVGVzdF+U
+iYwCQ0GUiIwXUHJlY2lzaW9uUmVjYWxsRlN1cHBvcnSUiIwLVGFyZ2V0U2NvcmWUiIwJUHJlY2lz
+aW9ulIiMBlJlY2FsbJSIjAJGMZSIjANBVUOUiIwHTG9nTG9zc5SJjAtTcGVjaWZpY2l0eZSJjBdN
+YXR0aGV3c0NvcnJDb2VmZmljaWVudJSIjANNU0WUiIwEUk1TRZSIjANNQUWUiIwETUFQRZSIjAVT
+TUFQRZSIjAJSMpSIjAZDVlJNU0WUiYwPQ2x1c3RlcmluZ1Njb3JllIiMClNpbGhvdWV0dGWUiIwX
+QWRqdXN0ZWRNdXR1YWxJbmZvU2NvcmWUiHVzjAtfX3ZlcnNpb25fX5RLBIwQY29udGV4dF9zZXR0
+aW5nc5RdlCiMFW9yYW5nZXdpZGdldC5zZXR0aW5nc5SMB0NvbnRleHSUk5QpgZR9lCiMBnZhbHVl
+c5R9lCiMD2NsYXNzX3NlbGVjdGlvbpSMIShOb25lLCBzaG93IGF2ZXJhZ2Ugb3ZlciBjbGFzc2Vz
+KZRK/////4aUjAxmb2xkX2ZlYXR1cmWUTkr+////hpSMFWZvbGRfZmVhdHVyZV9zZWxlY3RlZJSJ
+Sv7///+GlGgNfZRoKEsEdYwKYXR0cmlidXRlc5QojAVpZGFkZZRLAoaUjARzZXhvlEsBhpSMCWFs
+dHVyYV9jbZRLAoaUjAdwZXNvX2tnlEsChpSMEXByZXNzYW9fc2lzdG9saWNhlEsChpSMEnByZXNz
+YW9fZGlhc3RvbGljYZRLAoaUjApjb2xlc3Rlcm9slEsBhpSMB2dsaWNvc2WUSwGGlIwHZnVtYW50
+ZZRLAYaUjA5jb25zb21lX2FsY29vbJRLAYaUjBFmaXNpY2FtZW50ZV9hdGl2b5RLAYaUdJSMBW1l
+dGFzlCmMCmNsYXNzX3ZhcnOUjBVkb2VuY2FfY2FyZGlvdmFzY3VsYXKUSwGGlIWUdWJoLSmBlH2U
+KGgwfZQoaDJoM0r/////hpRoNU5K/v///4aUaDeJSv7///+GlGgNfZRoKEsEdWg6KGg7SwKGlGg9
+SwGGlGg/SwKGlGhBSwKGlGhDSwKGlGhFSwKGlGhHSwGGlGhJSwGGlGhLSwGGlGhNSwGGlGhPSwGG
+lIwCaWSUSwKGlHSUaFIpaFNoVEsBhpSFlHViaC0pgZR9lChoMH2UKGgyaDNK/////4aUaDVOSv7/
+//+GlGg3iUr+////hpRoDX2UaChLBHVoOiiMBWlkYWRllEsChpSMBHNleG+USwGGlIwJYWx0dXJh
+X2NtlEsChpSMB3Blc29fa2eUSwKGlIwRcHJlc3Nhb19zaXN0b2xpY2GUSwKGlIwScHJlc3Nhb19k
+aWFzdG9saWNhlEsChpSMCmNvbGVzdGVyb2yUSwGGlIwHZ2xpY29zZZRLAYaUjAdmdW1hbnRllEsB
+hpSMDmNvbnNvbWVfYWxjb29slEsBhpSMEWZpc2ljYW1lbnRlX2F0aXZvlEsBhpSMA2ltY5RLAoaU
+jA1wcmVzc2FvX3B1bHNvlEsChpR0lGhSjAJpZJRLAoaUhZRoU4wVZG9lbmNhX2NhcmRpb3Zhc2N1
+bGFylEsBhpSFlHViZXUu
+</properties>
+		<properties node_id="19" format="pickle">gASVaQEAAAAAAAB9lCiMEmFwcGVuZF9wcmVkaWN0aW9uc5SIjBRhcHBlbmRfcHJvYmFiaWxpdGll
+c5SJjAphdXRvY29tbWl0lIiMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjBNzYXZlZFdpZGdldEdlb21l
+dHJ5lENCAdnQywADAAAAAAGIAAAA/AAABHcAAAJyAAABiQAAAR4AAAR2AAACcQAAAAAAAAAABgAA
+AAGJAAABHgAABHYAAAJxlIwQc2VsZWN0ZWRfbGVhcm5lcpRdlEsAYYwRc2VsZWN0ZWRfcXVhbnRp
+dHmUSwCMC19fdmVyc2lvbl9flEsBjBBjb250ZXh0X3NldHRpbmdzlF2UjBVvcmFuZ2V3aWRnZXQu
+c2V0dGluZ3OUjAdDb250ZXh0lJOUKYGUfZQojAZ2YWx1ZXOUfZQojAlzZWxlY3Rpb26Uj5RoCksB
+dYwHY2xhc3Nlc5SMA25hb5SMA3NpbZSGlHViYXUu
+</properties>
+		<properties node_id="20" format="pickle">gASVcgIAAAAAAAB9lCiMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjBRkaXNwbGF5X2NvbnZleF9jdXJ2
+ZZSJjBNkaXNwbGF5X2NvbnZleF9odWxslImMFWRpc3BsYXlfZGVmX3RocmVzaG9sZJSIjBFkaXNw
+bGF5X3BlcmZfbGluZZSIjAdmbl9jb3N0lE30AYwHZnBfY29zdJRN9AGMDXJvY19hdmVyYWdpbmeU
+SwCME3NhdmVkV2lkZ2V0R2VvbWV0cnmUTowMdGFyZ2V0X3ByaW9ylIwWbnVtcHkuX2NvcmUubXVs
+dGlhcnJheZSMBnNjYWxhcpSTlIwFbnVtcHmUjAVkdHlwZZSTlIwCZjiUiYiHlFKUKEsDjAE8lE5O
+Tkr/////Sv////9LAHSUYkMIAAAAAACASECUhpRSlIwLX192ZXJzaW9uX1+USwGMEGNvbnRleHRf
+c2V0dGluZ3OUXZQojBVvcmFuZ2V3aWRnZXQuc2V0dGluZ3OUjAdDb250ZXh0lJOUKYGUfZQojAZ2
+YWx1ZXOUfZQojBRzZWxlY3RlZF9jbGFzc2lmaWVyc5RdlEsAYYwMdGFyZ2V0X2luZGV4lEsBaBlL
+AXWMB2NsYXNzZXOUjANuYW+UjANzaW2UhpSMEGNsYXNzaWZpZXJfbmFtZXOUXZSMEDUuIFJhbmRv
+bSBGb3Jlc3SUYXViaB4pgZR9lChoIX2UKIwUc2VsZWN0ZWRfY2xhc3NpZmllcnOUXZRLAGGMDHRh
+cmdldF9pbmRleJRLAGgZSwF1aCaMA25hb5SMA3NpbZSGlGgqXZSMFDUuIEdyYWRpZW50IEJvb3N0
+aW5nlGF1YmV1Lg==
+</properties>
+		<properties node_id="21" format="literal">{'auto_save': True, 'controlAreaVisible': True, 'filter': 'Pickled model (*.pkcls)', 'savedWidgetGeometry': None, 'stored_name': 'modelo-doenca-cardiovascular.pkcls', 'stored_path': 'modelos', '__version__': 1}</properties>
+		<properties node_id="22" format="pickle">gASVtQYAAAAAAAB9lCiMC2F1dG9fY29tbWl0lIiMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjBBwdXJn
+ZV9hdHRyaWJ1dGVzlIiMDXB1cmdlX2NsYXNzZXOUiYwTc2F2ZWRXaWRnZXRHZW9tZXRyeZRDQgHZ
+0MsAAwAAAAAA1wAAAmgAAARHAAAELgAAANgAAAKKAAAERgAABC0AAAAAAAAAAAYAAAAA2AAAAooA
+AARGAAAELZSMEHVwZGF0ZV9vbl9jaGFuZ2WUiIwLX192ZXJzaW9uX1+USwKMEGNvbnRleHRfc2V0
+dGluZ3OUXZQojBVvcmFuZ2V3aWRnZXQuc2V0dGluZ3OUjAdDb250ZXh0lJOUKYGUfZQojAZ2YWx1
+ZXOUfZQojApjb25kaXRpb25zlF2UKCiMEXByZXNzYW9fc2lzdG9saWNhlEsCSwZdlChHQFQAAAAA
+AABHQGkAAAAAAABldJQojBJwcmVzc2FvX2RpYXN0b2xpY2GUSwJLBl2UKEdASQAAAAAAAEdAYEAA
+AAAAAGV0lCiMCWFsdHVyYV9jbZRLAksGXZQoR0BgQAAAAAAAR0BqQAAAAAAAZXSUKIwHcGVzb19r
+Z5RLAksGXZQoR0BBgAAAAAAAR0BmgAAAAAAAZXSUZWgISwJ1jAphdHRyaWJ1dGVzlH2UKIwFaWRh
+ZGWUSwKMBHNleG+USwGMCWFsdHVyYV9jbZRLAowHcGVzb19rZ5RLAowRcHJlc3Nhb19zaXN0b2xp
+Y2GUSwKMEnByZXNzYW9fZGlhc3RvbGljYZRLAowKY29sZXN0ZXJvbJRLAYwHZ2xpY29zZZRLAYwH
+ZnVtYW50ZZRLAYwOY29uc29tZV9hbGNvb2yUSwGMEWZpc2ljYW1lbnRlX2F0aXZvlEsBjBVkb2Vu
+Y2FfY2FyZGlvdmFzY3VsYXKUSwF1jAVtZXRhc5R9lHViaA0pgZR9lChoEH2UKIwKY29uZGl0aW9u
+c5RdlCgojBFwcmVzc2FvX3Npc3RvbGljYZRLAksGXZQoR0BUAAAAAAAAR0BpAAAAAAAAZXSUKIwS
+cHJlc3Nhb19kaWFzdG9saWNhlEsCSwZdlChHQEkAAAAAAABHQGBAAAAAAABldJQojAlhbHR1cmFf
+Y22USwJLBl2UKEdAYEAAAAAAAEdAakAAAAAAAGV0lCiMB3Blc29fa2eUSwJLBl2UKEdAQYAAAAAA
+AEdAZoAAAAAAAGV0lCiMBWlkYWRllEsCSwRdlEdAMgAAAAAAAGF0lGVoCEsCdWggfZQojAVpZGFk
+ZZRLAowEc2V4b5RLAYwJYWx0dXJhX2NtlEsCjAdwZXNvX2tnlEsCjBFwcmVzc2FvX3Npc3RvbGlj
+YZRLAowScHJlc3Nhb19kaWFzdG9saWNhlEsCjApjb2xlc3Rlcm9slEsBjAJpZJRLAowHZ2xpY29z
+ZZRLAYwHZnVtYW50ZZRLAYwOY29uc29tZV9hbGNvb2yUSwGMEWZpc2ljYW1lbnRlX2F0aXZvlEsB
+jBVkb2VuY2FfY2FyZGlvdmFzY3VsYXKUSwF1aC59lHViaA0pgZR9lChoEH2UKGgzXZQoKGgmSwJL
+Bl2UKEdAVAAAAAAAAEdAaQAAAAAAAGV0lChoJ0sCSwZdlChHQEkAAAAAAABHQGBAAAAAAABldJQo
+aCRLAksGXZQoR0BgQAAAAAAAR0BqQAAAAAAAZXSUKGglSwJLBl2UKEdAQYAAAAAAAEdAZoAAAAAA
+AGV0lCiMDXByZXNzYW9fcHVsc2+USwJLBF2URwAAAAAAAAAAYXSUZWgISwJ1aCB9lCiMBWlkYWRl
+lEsCjARzZXhvlEsBjAlhbHR1cmFfY22USwKMB3Blc29fa2eUSwKMEXByZXNzYW9fc2lzdG9saWNh
+lEsCjBJwcmVzc2FvX2RpYXN0b2xpY2GUSwKMCmNvbGVzdGVyb2yUSwGMB2dsaWNvc2WUSwGMB2Z1
+bWFudGWUSwGMDmNvbnNvbWVfYWxjb29slEsBjBFmaXNpY2FtZW50ZV9hdGl2b5RLAYwDaW1jlEsC
+jA1wcmVzc2FvX3B1bHNvlEsCjBVkb2VuY2FfY2FyZGlvdmFzY3VsYXKUSwF1aC59lIwCaWSUSwJz
+dWJoDSmBlH2UKGgQfZQojApjb25kaXRpb25zlF2UKGhySwJLAF2URwAAAAAAAAAAYXSUYWgISwJ1
+aCB9lChocksCaGNLAmhkSwFoZUsCaGZLAmhnSwJoaEsCaGlLAWhqSwFoa0sBaGxLAWhtSwFocEsB
+aG5LAmhvSwJ1aC59lHViZXUu
+</properties>
+		<properties node_id="23" format="literal">{'auto_commit': True, 'color_by_class': True, 'controlAreaVisible': True, 'savedWidgetGeometry': b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x01o\x00\x00\x00\xac\x00\x00\x04\x90\x00\x00\x02\xc2\x00\x00\x01p\x00\x00\x00\xce\x00\x00\x04\x8f\x00\x00\x02\xc1\x00\x00\x00\x00\x00\x00\x00\x00\x06\x00\x00\x00\x01p\x00\x00\x00\xce\x00\x00\x04\x8f\x00\x00\x02\xc1', 'select_rows': True, 'show_attribute_labels': True, 'show_distributions': False, 'stored_selection': {'rows': [], 'columns': []}, 'stored_sort': [], '__version__': 1}</properties>
+		<properties node_id="24" format="literal">{'auto_apply': True, 'controlAreaVisible': True, 'learner_name': '', 'metric_index': 0, 'n_neighbors': 51, 'savedWidgetGeometry': None, 'weight_index': 0, '__version__': 1}</properties>
+		<properties node_id="25" format="literal">{'add_type_annotations': True, 'auto_save': True, 'controlAreaVisible': True, 'filter': 'Tab-separated values (*.tab)', 'savedWidgetGeometry': None, 'stored_name': 'teste.tab', 'stored_path': 'dados', '__version__': 3}</properties>
+		<properties node_id="26" format="literal">{'autocommit': True, 'controlAreaVisible': True, 'savedWidgetGeometry': None, 'storedsettings': {'name': '', 'preprocessors': [('orange.preprocess.scale', {'method': 2})]}, '__version__': 2}</properties>
+	</node_properties>
+	<session_state>
+		<window_groups />
+	</session_state>
+</scheme>
